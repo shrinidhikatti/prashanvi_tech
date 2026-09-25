@@ -1,12 +1,8 @@
 import { ArrowRight, BarChart3, Bell, CheckCircle, Code2, TerminalSquare, GitBranch, Globe, Home, LayoutDashboard, Layers, PieChart, Search, Settings, User, Zap } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 
-export function Hero() {
-  const [phase, setPhase] = useState('coding'); // coding, assembling, complete
-
-  // Simulation of code being typed
-  const codeSnippet = `
+const codeSnippet = `
 const DigitalExperience = () => {
   return (
     <motion.div 
@@ -24,6 +20,8 @@ const DigitalExperience = () => {
   );
 }`;
 
+export function Hero() {
+  const [phase, setPhase] = useState('coding'); // coding, assembling, complete
   const [displayedCode, setDisplayedCode] = useState('');
 
   useEffect(() => {
@@ -61,54 +59,53 @@ const DigitalExperience = () => {
       <div className="container hero-container">
 
         {/* Left Side: Redesigned Content */}
-        <motion.div
+        <Motion.div
           className="hero-content"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.div
+          <Motion.div
             className="eyebrow-tag"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <Zap size={14} strokeWidth={2.5} />
-            <span>Powered by Innovation</span>
+            <span>PRASHANVI TECH · DIGITAL SOLUTIONS</span>
             <div className="tag-glow"></div>
-          </motion.div>
+          </Motion.div>
 
           <h1 className="hero-title">
-            <motion.span
+            <Motion.span
               className="title-top"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              Where Code Meets
-            </motion.span>
-            <motion.span
+              Websites, apps &amp; business software
+            </Motion.span>
+            <Motion.span
               className="title-main"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              Creativity
-            </motion.span>
+              Built around you.
+            </Motion.span>
           </h1>
 
-          <motion.p
+          <Motion.p
             className="hero-description"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.8 }}
           >
-            Transforming complex algorithms into
-            <span className="text-orange"> intuitive experiences</span>.
-            We craft digital solutions that blend technical excellence with stunning design.
-          </motion.p>
+            We plan, design and build digital products that make work simpler and customer experiences better.
+            <span className="text-orange"> From first idea to launch.</span>
+          </Motion.p>
 
-          <motion.div
+          <Motion.div
             className="cta-group"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -119,13 +116,13 @@ const DigitalExperience = () => {
               <div className="btn-bg-shine"></div>
               <ArrowRight size={18} strokeWidth={2.5} />
             </a>
-            <a href="#services" className="btn btn-link">
-              <span className="link-text">Explore Process</span>
+            <a href="/work" className="btn btn-link">
+              <span className="link-text">Explore Our Work</span>
               <ArrowRight size={16} className="link-arrow" />
             </a>
-          </motion.div>
+          </Motion.div>
 
-          <motion.div
+          <Motion.div
             className="tech-stack-mini"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -140,8 +137,8 @@ const DigitalExperience = () => {
               <span className="stack-label">Built with</span>
               <span className="stack-desc">Modern web stack</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </Motion.div>
+        </Motion.div>
 
         {/* Right Side: Visual Engine (Code -> Design) */}
         <div className="hero-engine">
@@ -149,7 +146,7 @@ const DigitalExperience = () => {
 
             {/* Phase 1: The Code Editor */}
             {phase === 'coding' && (
-              <motion.div
+              <Motion.div
                 key="code-editor"
                 className="code-window"
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -173,19 +170,19 @@ const DigitalExperience = () => {
                     </code>
                   </pre>
                 </div>
-              </motion.div>
+              </Motion.div>
             )}
 
             {/* Phase 2: The Assembly (UI Elements) */}
             {(phase === 'assembling' || phase === 'complete') && (
-              <motion.div
+              <Motion.div
                 key="ui-assembly"
                 className="ui-assembly"
               >
                 {/* Ambient Particles */}
                 <div className="assembly-particles">
                   {[...Array(8)].map((_, i) => (
-                    <motion.div
+                    <Motion.div
                       key={i}
                       className="assembly-particle"
                       initial={{ opacity: 0, scale: 0 }}
@@ -210,7 +207,7 @@ const DigitalExperience = () => {
                 </div>
 
                 {/* Profile Card (Moved to Left) */}
-                <motion.div
+                <Motion.div
                   className="ui-card profile-card"
                   initial={{ opacity: 0, x: -50 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -243,10 +240,10 @@ const DigitalExperience = () => {
                       <div className="stat-lbl">Rating</div>
                     </div>
                   </div>
-                </motion.div>
+                </Motion.div>
 
                 {/* Dashboard Main Card (Top Right) */}
-                <motion.div
+                <Motion.div
                   className="ui-card dashboard-card"
                   initial={{ opacity: 0, x: 50, scale: 0.95 }}
                   animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -260,19 +257,19 @@ const DigitalExperience = () => {
                       Dashboard
                     </div>
                     <div className="card-actions">
-                      <motion.div
+                      <Motion.div
                         whileHover={{ scale: 1.2 }}
                         className="action-btn"
                       >
                         <Search size={14} />
-                      </motion.div>
-                      <motion.div
+                      </Motion.div>
+                      <Motion.div
                         whileHover={{ scale: 1.2 }}
                         className="action-btn"
                       >
                         <Bell size={14} />
                         <div className="notification-dot"></div>
-                      </motion.div>
+                      </Motion.div>
                     </div>
                   </div>
                   <div className="dashboard-content">
@@ -280,13 +277,13 @@ const DigitalExperience = () => {
                       <div className="stat-label">Total Revenue</div>
                       <div className="stat-value">$12,450.00</div>
                       <div className="stat-delta">
-                        <motion.span
+                        <Motion.span
                           initial={{ opacity: 0, y: 5 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: 1 }}
                         >
                           +15.3%
-                        </motion.span>
+                        </Motion.span>
                       </div>
                     </div>
 
@@ -312,7 +309,7 @@ const DigitalExperience = () => {
                         <line x1="0" y1="45" x2="300" y2="45" stroke="#f1f5f9" strokeWidth="1" opacity="0.5" />
 
                         {/* Area Fill */}
-                        <motion.path
+                        <Motion.path
                           d="M0,45 C40,40 60,30 100,30 C140,30 160,50 200,50 C240,50 260,10 300,10 V60 H0 Z"
                           fill="url(#chartGradient)"
                           initial={{ opacity: 0 }}
@@ -321,7 +318,7 @@ const DigitalExperience = () => {
                         />
 
                         {/* Line Stroke */}
-                        <motion.path
+                        <Motion.path
                           d="M0,45 C40,40 60,30 100,30 C140,30 160,50 200,50 C240,50 260,10 300,10"
                           fill="none"
                           stroke="#F97316"
@@ -335,7 +332,7 @@ const DigitalExperience = () => {
                         />
 
                         {/* Animated Data Points */}
-                        <motion.circle
+                        <Motion.circle
                           cx="100" cy="30" r="4"
                           fill="white"
                           stroke="#F97316"
@@ -344,7 +341,7 @@ const DigitalExperience = () => {
                           animate={{ scale: [0, 1.3, 1] }}
                           transition={{ duration: 0.5, delay: 1.5 }}
                         />
-                        <motion.circle
+                        <Motion.circle
                           cx="200" cy="50" r="4"
                           fill="white"
                           stroke="#F97316"
@@ -353,7 +350,7 @@ const DigitalExperience = () => {
                           animate={{ scale: [0, 1.3, 1] }}
                           transition={{ duration: 0.5, delay: 1.7 }}
                         />
-                        <motion.circle
+                        <Motion.circle
                           cx="300" cy="10" r="4"
                           fill="white"
                           stroke="#F97316"
@@ -364,7 +361,7 @@ const DigitalExperience = () => {
                         />
 
                         {/* Pulsing rings on data points */}
-                        <motion.circle
+                        <Motion.circle
                           cx="300" cy="10" r="8"
                           fill="none"
                           stroke="#F97316"
@@ -382,10 +379,10 @@ const DigitalExperience = () => {
                       </svg>
                     </div>
                   </div>
-                </motion.div>
+                </Motion.div>
 
                 {/* Small Chart Card (Bottom Right) */}
-                <motion.div
+                <Motion.div
                   className="ui-card small-chart-card"
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -396,21 +393,21 @@ const DigitalExperience = () => {
                   <div className="small-chart-header">
                     <div className="small-chart-label">Active Users</div>
                     <div className="small-chart-value">
-                      <motion.span
+                      <Motion.span
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 1.5 }}
                       >
                         2.4k
-                      </motion.span>
-                      <motion.span
+                      </Motion.span>
+                      <Motion.span
                         className="trend-up"
                         initial={{ opacity: 0, x: -5 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 1.7 }}
                       >
                         ↗
-                      </motion.span>
+                      </Motion.span>
                     </div>
                   </div>
                   <div className="small-chart-svg">
@@ -423,7 +420,7 @@ const DigitalExperience = () => {
                         { x: 65, y: 5, height: 35, delay: 1.9, color: '#ea580c' },
                         { x: 85, y: 12, height: 28, delay: 2.0, color: '#c2410c' }
                       ].map((bar, i) => (
-                        <motion.rect
+                        <Motion.rect
                           key={i}
                           x={bar.x}
                           y={bar.y}
@@ -438,12 +435,12 @@ const DigitalExperience = () => {
                       ))}
                     </svg>
                   </div>
-                </motion.div>
+                </Motion.div>
 
                 {/* Enhanced Connection Lines */}
                 <svg className="connection-lines">
                   {/* Profile to Dashboard */}
-                  <motion.path
+                  <Motion.path
                     d="M 140 120 Q 180 120 200 150"
                     stroke="url(#lineGradient1)"
                     strokeWidth="2"
@@ -455,7 +452,7 @@ const DigitalExperience = () => {
                   />
 
                   {/* Dashboard to Small Chart */}
-                  <motion.path
+                  <Motion.path
                     d="M 280 280 L 320 340"
                     stroke="url(#lineGradient2)"
                     strokeWidth="2"
@@ -479,7 +476,7 @@ const DigitalExperience = () => {
                   </defs> 
 
                   {/* Animated dots traveling along lines */}
-                  <motion.circle
+                  <Motion.circle
                     r="3"
                     fill="#F97316"
                     initial={{ offsetDistance: '0%', opacity: 0 }}
@@ -489,11 +486,11 @@ const DigitalExperience = () => {
                     <animateMotion dur="3s" repeatCount="indefinite" begin="2s">
                       <mpath href="#motionPath1" />
                     </animateMotion>
-                  </motion.circle>
+                  </Motion.circle>
 
                   <path id="motionPath1" d="M 140 120 Q 180 120 200 150" fill="none" />
                 </svg>
-              </motion.div>
+              </Motion.div>
             )}
 
           </AnimatePresence>
@@ -583,6 +580,7 @@ const DigitalExperience = () => {
           grid-template-columns: 1fr 1fr;
           gap: 6rem;
           align-items: center;
+          width: 100%;
           max-width: 1280px;
           padding: 0 2rem;
         }
@@ -590,6 +588,7 @@ const DigitalExperience = () => {
         /* ----- Redesigned Left Side Content ----- */
         .hero-content {
           text-align: left;
+          min-width: 0;
         }
 
         .eyebrow-tag {
@@ -631,7 +630,7 @@ const DigitalExperience = () => {
         }
 
         .hero-title {
-          font-size: clamp(3.5rem, 7vw, 6.5rem);
+          font-size: clamp(3.25rem, 5.5vw, 5.5rem);
           font-weight: 900;
           line-height: 1.05;
           color: #0F172A;
@@ -1240,7 +1239,7 @@ const DigitalExperience = () => {
 
         @media (max-width: 768px) {
           .hero-engine {
-            height: 900px;
+            display: none;
           }
 
           /* Mobile view - stack cards vertically */
@@ -1295,6 +1294,10 @@ const DigitalExperience = () => {
             padding: 3rem 0;
           }
 
+          .hero-container {
+            padding: 0 1.5rem;
+          }
+
           .hero-title {
             font-size: 2.5rem;
           }
@@ -1324,10 +1327,6 @@ const DigitalExperience = () => {
 
           .stack-icons {
             justify-content: center;
-          }
-
-          .hero-engine {
-            height: 850px;
           }
 
           .ui-card {

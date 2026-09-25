@@ -7,24 +7,26 @@ export function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <span className="footer-logo">Prashanvi<span className="footer-logo-accent">Tech</span></span>
-            <p className="footer-brand-desc">Crafting digital solutions that blend technical excellence with stunning design.</p>
+            <p className="footer-brand-desc">Websites, applications and business software built around real business needs.</p>
           </div>
 
           <div className="footer-col">
             <h4 className="footer-col-heading">Quick Links</h4>
             <ul className="footer-nav">
-              <li><a href="#hero">Home</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#portfolio">Portfolio</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="/">Home</a></li>
+              <li><a href="/#services">Services</a></li>
+              <li><a href="/work">Our Work</a></li>
+              <li><a href="/#products">Products</a></li>
+              <li><a href="/#about">About</a></li>
+              <li><a href="/#contact">Contact</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
             <h4 className="footer-col-heading">Get In Touch</h4>
             <ul className="footer-nav">
-              <li><span>contact@prashanvitech.com</span></li>
-              <li><span>+91 7760437800</span></li>
+              <li><a href="mailto:contact@prashanvitech.com">contact@prashanvitech.com</a></li>
+              <li><a href="tel:+917760437800">+91 7760437800</a></li>
             </ul>
           </div>
 

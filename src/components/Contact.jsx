@@ -113,14 +113,14 @@ export function Contact() {
                 <div className="cp-detail-icon"><Mail size={18} /></div>
                 <div>
                   <span className="cp-detail-label">Email</span>
-                  <p className="cp-detail-value">contact@prashanvitech.com</p>
+                  <p className="cp-detail-value"><a href="mailto:contact@prashanvitech.com">contact@prashanvitech.com</a></p>
                 </div>
               </div>
               <div className="cp-detail-row">
                 <div className="cp-detail-icon"><Phone size={18} /></div>
                 <div>
                   <span className="cp-detail-label">Phone</span>
-                  <p className="cp-detail-value">+91 7760437800</p>
+                  <p className="cp-detail-value"><a href="tel:+917760437800">+91 7760437800</a></p>
                 </div>
               </div>
             </div>
@@ -132,34 +132,41 @@ export function Contact() {
               <h3 className="cf-title">Send a Message</h3>
 
               <div className="cf-group">
-                <label>Name</label>
+                <label htmlFor="contact-name">Name</label>
                 <input
+                  id="contact-name"
                   type="text"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="John Doe"
                   className={errors.name ? 'cf-error' : ''}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'contact-name-error' : undefined}
                 />
-                {errors.name && <span className="cf-error-text">{errors.name}</span>}
+                {errors.name && <span id="contact-name-error" className="cf-error-text">{errors.name}</span>}
               </div>
 
               <div className="cf-group">
-                <label>Email</label>
+                <label htmlFor="contact-email">Email</label>
                 <input
+                  id="contact-email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="john@example.com"
                   className={errors.email ? 'cf-error' : ''}
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? 'contact-email-error' : undefined}
                 />
-                {errors.email && <span className="cf-error-text">{errors.email}</span>}
+                {errors.email && <span id="contact-email-error" className="cf-error-text">{errors.email}</span>}
               </div>
 
               <div className="cf-group">
-                <label>Mobile No</label>
+                <label htmlFor="contact-mobile">Mobile No</label>
                 <input
+                  id="contact-mobile"
                   type="tel"
                   name="mobile"
                   value={formData.mobile}
@@ -167,31 +174,36 @@ export function Contact() {
                   placeholder="7760437800"
                   maxLength="10"
                   className={errors.mobile ? 'cf-error' : ''}
+                  aria-invalid={Boolean(errors.mobile)}
+                  aria-describedby={errors.mobile ? 'contact-mobile-error' : undefined}
                 />
-                {errors.mobile && <span className="cf-error-text">{errors.mobile}</span>}
+                {errors.mobile && <span id="contact-mobile-error" className="cf-error-text">{errors.mobile}</span>}
               </div>
 
               <div className="cf-group">
-                <label>Message</label>
+                <label htmlFor="contact-message">Message</label>
                 <textarea
+                  id="contact-message"
                   rows="4"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell us about your project..."
                   className={errors.message ? 'cf-error' : ''}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 ></textarea>
-                {errors.message && <span className="cf-error-text">{errors.message}</span>}
+                {errors.message && <span id="contact-message-error" className="cf-error-text">{errors.message}</span>}
               </div>
 
               {submitStatus === 'success' && (
-                <div className="cf-status cf-status-success">
+                <div className="cf-status cf-status-success" role="status">
                   ✓ Message sent successfully! We'll get back to you within 24 hours.
                 </div>
               )}
 
               {submitStatus === 'error' && (
-                <div className="cf-status cf-status-error">
+                <div className="cf-status cf-status-error" role="alert">
                   ✗ Failed to send message. Please try again or email us directly.
                 </div>
               )}

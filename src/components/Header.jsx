@@ -14,17 +14,16 @@ export function Header() {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#hero' },
-    { name: 'Services', href: '#services' },
-    { name: 'Products', href: '#products' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Timeline', href: '#timeline' },
+    { name: 'Services', href: '/#services' },
+    { name: 'Work', href: '/work' },
+    { name: 'Products', href: '/#products' },
+    { name: 'About', href: '/#about' },
   ];
 
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container header-container">
-        <div className="logo">
+        <a className="logo" href="/" aria-label="Prashanvi Tech home">
           <div className="logo-icon">
             <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
               {/* Outer hexagon */}
@@ -91,7 +90,7 @@ export function Header() {
             </svg>
           </div>
           <span>Prashanvi<span className="text-primary">Tech</span></span>
-        </div>
+        </a>
 
         <nav className="desktop-nav">
           {navLinks.map((link) => (
@@ -99,18 +98,21 @@ export function Header() {
               {link.name}
             </a>
           ))}
-          <a href="#contact" className="btn btn-primary">Contact Us</a>
+          <a href="/#contact" className="btn btn-primary">Contact Us</a>
         </nav>
 
         <button
           className="mobile-menu-btn"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
         {isMobileMenuOpen && (
-          <nav className="mobile-nav">
+          <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -122,7 +124,7 @@ export function Header() {
               </a>
             ))}
             <a
-              href="#contact"
+              href="/#contact"
               className="btn btn-primary"
               onClick={() => setIsMobileMenuOpen(false)}
             >

@@ -1,11 +1,11 @@
-import { Briefcase, Users, Clock, Headphones } from 'lucide-react';
+import { Briefcase, Users, Clock, Layers } from 'lucide-react';
 
 export function Stats() {
     const stats = [
         { value: '8+', label: 'Projects Delivered', icon: <Briefcase size={24} /> },
         { value: '6+', label: 'Happy Clients', icon: <Users size={24} /> },
         { value: '7+', label: 'Years Experience', icon: <Clock size={24} /> },
-        { value: '24/7', label: 'Support', icon: <Headphones size={24} /> },
+        { value: '3', label: 'In-house Products', icon: <Layers size={24} /> },
     ];
 
     return (
@@ -108,7 +108,7 @@ export function Stats() {
                 .stat-value {
                     font-size: 1.5rem;
                     font-weight: 800;
-                    color: #263238;
+                    color: #ffffff;
                     margin-bottom: 0.3rem;
                     letter-spacing: -0.025em;
                     line-height: 1;

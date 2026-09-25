@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import vishwaengImg from '../assets/vishwa-cover.png';
 import sagarImg from '../assets/sagar2.jpeg';
 import preraneImg from '../assets/prerane2.jpeg';
@@ -10,15 +10,45 @@ import homaImg from '../assets/homa-cover.png';
 
 
 
-export function Portfolio() {
+export function Portfolio({ showAll = false }) {
   const [selectedProject, setSelectedProject] = useState(null);
+  const modalRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!selectedProject) return undefined;
+    const dialog = modalRef.current;
+    dialog?.querySelector('.modal-close')?.focus();
+    const handleDialogKeyDown = (event) => {
+      if (event.key === 'Escape') setSelectedProject(null);
+      if (event.key === 'Tab' && dialog) {
+        const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled])')];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener('keydown', handleDialogKeyDown);
+    return () => {
+      document.removeEventListener('keydown', handleDialogKeyDown);
+      triggerRef.current?.focus();
+    };
+  }, [selectedProject]);
 
   const projects = [
     {
-      title: 'ERP Enterprise Resource Planning',
+      title: 'Vishwa Engineers ERP',
       category: 'Enterprise Solution',
       match: 'Enterspice',
       description: 'A full-stack ERP for a precision foundry — managing work orders, inventory, production, quality & delivery.',
+      challenge: 'A foundry needs to coordinate orders, materials, production, quality checks and dispatch across several roles.',
+      solution: 'A shared ERP connects those workflows, with role-specific access and tools for work orders, batch tracking, inspection and delivery.',
       gradient: 'linear-gradient(135deg, #FF6B6B 0%, #EE5D6C 100%)',
       url: 'https://erp.vishwaengineers.com/login',
       image: vishwaengImg,
@@ -115,6 +145,8 @@ export function Portfolio() {
       category: 'Booking System',
       match: 'Hall Booking',
       description: 'Venue booking platform for events, weddings, and parties.',
+      challenge: 'Customers need a clear way to find and book venues for different events.',
+      solution: 'A venue booking platform brings discovery, booking and management into one experience.',
       gradient: 'linear-gradient(135deg, #F093FB 0%, #F5576C 100%)',
       url: 'https://www.quickvenue.in/',
       image: quickImg,
@@ -151,6 +183,8 @@ export function Portfolio() {
       category: 'E-Commerce',
       match: 'Bakery',
       description: 'Custom cake ordering platform with design customization and delivery tracking.',
+      challenge: 'Custom cake orders require choices that a standard product checkout does not capture.',
+      solution: 'A commerce experience supports cake customization, ordering and delivery tracking.',
       gradient: 'linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%)',
       url: 'https://mrcakehouse.com/',
       image: cakeImg,
@@ -165,23 +199,28 @@ export function Portfolio() {
       }
     },
   ];
+  const visibleProjects = showAll ? projects : [projects[0], projects[5], projects[7]];
 
   return (
-    <section id="portfolio" className="section">
+    <section id="portfolio" className={`section portfolio-section ${showAll ? 'portfolio-all' : 'portfolio-featured'}`}>
       <div className="container">
         <div className="header-group">
           <div>
-            <span className="text-primary font-bold tracking-wider">OUR WORK</span>
-            <h2 className="section-title">Selected Projects</h2>
-            <p className="section-subtitle">A showcase of our recent technical achievements and digital solutions.</p>
+            <span className="text-primary font-bold tracking-wider">{showAll ? 'OUR WORK' : 'FEATURED WORK'}</span>
+            {showAll
+              ? <h1 className="section-title work-page-title">Work across industries</h1>
+              : <h2 className="section-title">Selected client projects</h2>}
+            <p className="section-subtitle">{showAll
+              ? 'Explore the websites, platforms and business systems we have built for different teams and industries.'
+              : 'A closer look at the business problems and digital solutions behind our work.'}</p>
           </div>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div key={index} className="project-card">
+          {visibleProjects.map((project) => (
+            <article key={project.title} className="project-card">
               <div className="project-preview">
-                <img src={project.image} alt={project.title} className="project-image" style={project.imagePosition ? { objectPosition: project.imagePosition } : {}} />
+                <img src={project.image} alt={`${project.title} project preview`} className="project-image" loading="lazy" decoding="async" style={project.imagePosition ? { objectPosition: project.imagePosition } : {}} />
                 <div className="image-overlay"></div>
               </div>
 
@@ -197,13 +236,14 @@ export function Portfolio() {
                     className="btn-tech-stack"
                     onClick={(e) => {
                       e.preventDefault();
+                      triggerRef.current = e.currentTarget;
                       setSelectedProject(project);
                     }}
                   >
                     <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                     </svg>
-                    Tech Stack
+                    Project details
                   </button>
 
                   {project.url === '#' ? (
@@ -234,16 +274,22 @@ export function Portfolio() {
                   )}
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
+        {!showAll && (
+          <div className="portfolio-more">
+            <p>More work, more industries, and more ways to solve a business problem.</p>
+            <a href="/work" className="portfolio-more-link">View all projects <span aria-hidden="true">↗</span></a>
+          </div>
+        )}
       </div>
 
       {/* Tech Stack Modal */}
       {selectedProject && (
         <div className="modal-overlay" onClick={() => setSelectedProject(null)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedProject(null)}>
+          <div ref={modalRef} className="modal-content" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" aria-label="Close project details" onClick={() => setSelectedProject(null)}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -251,11 +297,16 @@ export function Portfolio() {
 
             <div className="modal-header">
               <div className="modal-category">{selectedProject.category}</div>
-              <h3 className="modal-title">{selectedProject.title}</h3>
-              <p className="modal-subtitle">Technical Architecture</p>
+              <h3 className="modal-title" id="project-dialog-title">{selectedProject.title}</h3>
+              <p className="modal-subtitle">Project overview and technical details</p>
             </div>
 
             <div className="tech-grid">
+              <div className="project-overview">
+                <p>{selectedProject.description}</p>
+                {selectedProject.challenge && <p><strong>The need:</strong> {selectedProject.challenge}</p>}
+                {selectedProject.solution && <p><strong>What we built:</strong> {selectedProject.solution}</p>}
+              </div>
               {selectedProject.features && (
                 <div className="tech-section">
                   <div className="tech-label">Key Features</div>
@@ -365,6 +416,15 @@ export function Portfolio() {
           background: linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%);
           position: relative;
         }
+
+        .portfolio-all { padding-top: 7rem; }
+        .work-page-title { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+        .portfolio-more { text-align: center; margin: 3.5rem auto 0; }
+        .portfolio-more p { color: #536169; margin-bottom: 1.1rem; }
+        .portfolio-more-link { display: inline-flex; gap: .6rem; align-items: center; background: #263238; color: #fff; border-radius: 12px; padding: .95rem 1.5rem; font-weight: 700; }
+        .portfolio-more-link:hover { background: #d94d1f; }
+        .project-overview { color: #e5e7eb; line-height: 1.7; display: grid; gap: .75rem; }
+        .project-overview strong { color: #fff; }
 
         .section::before {
           content: '';
