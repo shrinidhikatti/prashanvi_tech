@@ -9,17 +9,18 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { About } from './components/About';
 import { useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 
 function App() {
   const isWorkPage = window.location.pathname.replace(/\/$/, '') === '/work';
 
   useEffect(() => {
-    document.title = isWorkPage ? 'Our Work | Prashanvi Tech' : 'Prashanvi Tech | Software, Apps & Digital Products';
+    document.title = isWorkPage ? 'Our Work | Prashanvi Tech' : 'Prashanvi Tech | Software Development Firm';
     const description = document.querySelector('meta[name="description"]');
     if (description) {
       description.content = isWorkPage
         ? 'Explore client projects across enterprise software, booking, education, ecommerce and more from Prashanvi Tech.'
-        : 'Prashanvi Tech designs and builds websites, apps, business software and digital products for growing organizations.';
+        : 'A software development firm bringing strategy, design and engineering together. Explore our websites, applications, business systems and digital products.';
     }
   }, [isWorkPage]);
 
@@ -30,6 +31,7 @@ function App() {
   }, [isWorkPage]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="app">
       <Header />
       <main id="main-content">
@@ -53,6 +55,7 @@ function App() {
       </main>
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
 

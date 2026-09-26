@@ -1,16 +1,32 @@
-# React + Vite
+# Prashanvi Tech
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + Vite website for Prashanvi Tech, a software development firm.
 
-Currently, two official plugins are available:
+## Local preview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+The terminal prints the local URL. The homepage features three client projects; `/work` contains the complete portfolio with category filters. Vercel rewrites support direct visits to `/work`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Design and interaction
 
-## Expanding the ESLint configuration
+- The animated digital core is a local canvas drawing, with pointer response, pause/resume and a static reduced-motion version. It skips drawing when offscreen or the tab is hidden.
+- Page sections reveal as they enter view. System reduced-motion preferences are respected.
+- Products use keyboard-accessible tabs. Project details use a native modal dialog with Escape handling and focus restoration.
+- Shared project content lives in `src/data/projects.js`; styles live in `src/index.css`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Contact form
+
+The form submits to the Vercel function at `/api/send-email`. Plain Vite serves the frontend only; live email delivery requires the Vercel environment and Resend configuration described in [EMAIL_SETUP.md](EMAIL_SETUP.md). Never commit environment files or API keys.
+
+## Checks
+
+```sh
+npm run build
+npm run lint
+```
+
+The redesign was also checked in headless Chrome at desktop and 390px mobile sizes for navigation, filtering, dialogs, product tabs, motion preferences, horizontal overflow and contact validation. Contact success was verified with a mocked response; no real email was sent during browser checks.
