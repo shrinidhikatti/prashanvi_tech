@@ -10,11 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "^12.28.1",
-    "lucide-react": "^0.562.0",
+    "@fontsource-variable/mona-sans": "^5.3.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "resend": "^6.9.1"
+    "resend": "^6.9.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

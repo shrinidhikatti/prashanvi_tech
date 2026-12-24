@@ -1,29 +1,9 @@
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Stats } from './components/Stats';
-import { Services } from './components/Services';
-import { Products } from './components/Products';
-import { Portfolio } from './components/Portfolio';
-import { Timeline } from './components/Timeline';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
+import { lazy, Suspense } from 'react';
 
-function App() {
-  return (
-    <div className="app">
-      <Header />
-      <main>
-        <Hero />
-        <Stats />
-        <Services />
-        <Products />
-        <Portfolio />
-        <Timeline />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  );
+const Home = lazy(() => import('./pages/Home'));
+const Work = lazy(() => import('./pages/Work'));
+
+export default function App() {
+  const isWork = window.location.pathname.replace(/\/$/, '') === '/work';
+  return <Suspense fallback={null}>{isWork ? <Work /> : <Home />}</Suspense>;
 }
-
-export default App;
