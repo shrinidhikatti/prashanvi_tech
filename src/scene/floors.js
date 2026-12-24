@@ -573,7 +573,6 @@ function restaurant() {
 /* ---------- Street and city ---------- */
 export function street() {
   const b = new Builder();
-  const rnd = seeded(99);
   b.rbox(34, 0.35, 24, '#b9b4a8', 0, -0.95, 0, { r: 0.1 });
   b.box(200, 0.05, 9, '#6c6f73', 0, -0.93, 18.5);
   for (let i = 0; i < 30; i++) b.box(2.4, 0.02, 0.2, '#e8e4d8', -72 + i * 5, -0.88, 18.5);
@@ -594,19 +593,6 @@ export function street() {
     b.box(0.6, 0.05, 0.05, '#333', x, 0.62, 9.95).box(0.07, 0.75, 0.07, '#333', x, 0, 9.95, { rx: -0.2 });
   }
   b.person(-6.6, 9.2, { ry: 0.4, top: '#3f6fa1', y: -0.6 }); b.person(6, 9.8, { ry: -1.2, top: '#e6a532', y: -0.6 });
-  // Neighbours: quiet massing, a few lit windows
-  for (let i = 0; i < 46; i++) {
-    const a = Math.PI * (0.72 + (i / 46) * 1.4);
-    const r = 46 + rnd() * 50;
-    const x = Math.cos(a) * r, z = Math.sin(a) * r * 0.9 - 4;
-    if (z > -16 && Math.abs(x) < 34) continue;
-    const bw = 7 + rnd() * 8, bh = 5 + rnd() * 17, bd = 7 + rnd() * 6;
-    b.box(bw, bh, bd, ['#b7b1a6', '#c4bcae', '#a8a59d'][i % 3], x, -0.9, z);
-    for (let y = 2; y < bh - 2; y += 2.4) for (let k = -bw / 2 + 1.2; k < bw / 2 - 0.8; k += 1.9) {
-      const lit = rnd() < 0.3;
-      b.box(0.85, 1.1, 0.08, lit ? '#ffca7a' : '#6f767c', x + k, y, z + bd / 2, { m: lit ? 'glow' : 'clay', k: 0.8 });
-    }
-  }
   return b.build();
 }
 

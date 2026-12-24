@@ -4,6 +4,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { neighbourhood } from './neighbourhood.js';
 import { buildFloors, street } from './floors.js';
 
 const { clamp, lerp, smoothstep, smootherstep, degToRad } = THREE.MathUtils;
@@ -80,7 +81,8 @@ export function createFilm(canvas, { reduced = false, onReady, onSky } = {}) {
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.95;
   ground.receiveShadow = true;
-  scene.add(ground, street());
+  const city = neighbourhood();
+  scene.add(ground, street(), city.group);
 
   const floors = buildFloors();
   const lamps = floors.map((f) => {
@@ -165,8 +167,8 @@ export function createFilm(canvas, { reduced = false, onReady, onSky } = {}) {
     camera.lookAt(look);
     camera.setViewOffset(width, height, portrait ? 0 : -cam.shift * width, portrait ? height * 0.205 : 0, width, height);
     camera.updateProjectionMatrix();
-    scene.fog.near = dist + 14;
-    scene.fog.far = dist + 105;
+    scene.fog.near = dist + 7;
+    scene.fog.far = dist + 99;
     sky.position.copy(camera.position);
   }
 
@@ -198,6 +200,7 @@ export function createFilm(canvas, { reduced = false, onReady, onSky } = {}) {
     Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 10, far: 150 });
     sun.shadow.camera.updateProjectionMatrix();
     const lamp = lerp(A.lamp, B.lamp, k);
+    city.windows.color.setScalar(lerp(0.38, 1.15, smoothstep(lamp, 0.55, 1.35)));
     lamps.forEach((l, q) => { l.intensity = 30 * lamp * (floors[q].open ? 1.5 : 1); });
     heat.intensity = 60 + (reduced ? 0 : Math.sin(t * 9) * 5 + Math.sin(t * 23) * 3);
     onSky?.(scene.fog.color, skyUniforms.top.value);
@@ -283,6 +286,7 @@ export function createFilm(canvas, { reduced = false, onReady, onSky } = {}) {
       active = false;
       cancelAnimationFrame(raf);
       observer.disconnect();
+      city.windows.dispose();
       composer?.dispose();
       renderer.dispose();
       // Shared materials are module level; geometry is not
