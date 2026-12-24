@@ -55,8 +55,8 @@ export function DigitalCore({ paused, reduced }) {
       context.clearRect(0, 0, width, height);
       const size = Math.min(width * 0.41, height * 0.4);
       const glow = context.createRadialGradient(width / 2, height / 2, size * 0.2, width / 2, height / 2, size * 1.5);
-      glow.addColorStop(0, 'rgba(34,115,151,0.08)');
-      glow.addColorStop(0.55, 'rgba(28,94,157,0.08)');
+      glow.addColorStop(0, 'rgba(109,159,230,0.04)');
+      glow.addColorStop(0.55, 'rgba(101,151,222,0.09)');
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       context.fillStyle = glow;
       context.fillRect(0, 0, width, height);
@@ -72,7 +72,7 @@ export function DigitalCore({ paused, reduced }) {
           if (!step) context.moveTo(x, y); else context.lineTo(x, y);
         }
         const bright = (Math.sin(v + time * 0.3) + 1) / 2;
-        context.strokeStyle = `rgba(${110 + bright * 115}, ${185 + bright * 55}, 255, ${0.12 + bright * 0.35})`;
+        context.strokeStyle = `rgba(${32 + bright * 24}, ${79 + bright * 26}, ${154 + bright * 40}, ${0.18 + bright * 0.4})`;
         context.lineWidth = ring % 6 === 0 ? 1.15 : 0.65;
         context.stroke();
       }
@@ -84,7 +84,7 @@ export function DigitalCore({ paused, reduced }) {
           const [x, y] = project(u, step / 32 * Math.PI * 2, time, size);
           if (!step) context.moveTo(x, y); else context.lineTo(x, y);
         }
-        context.strokeStyle = 'rgba(133,204,247,0.11)';
+        context.strokeStyle = 'rgba(53,102,167,0.14)';
         context.lineWidth = 0.6;
         context.stroke();
       }
@@ -92,8 +92,8 @@ export function DigitalCore({ paused, reduced }) {
         const [x, y, z] = project(time * 0.2 + i * Math.PI / 4, i * 1.7, time, size);
         context.beginPath();
         context.arc(x, y, z > 0 ? 2.4 : 1.5, 0, Math.PI * 2);
-        context.fillStyle = 'rgba(194,246,255,0.95)';
-        context.shadowColor = '#66cfff';
+        context.fillStyle = 'rgba(36,88,175,0.95)';
+        context.shadowColor = '#6b9de8';
         context.shadowBlur = 12;
         context.fill();
         context.shadowBlur = 0;
