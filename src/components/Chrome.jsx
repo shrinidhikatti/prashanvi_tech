@@ -35,7 +35,7 @@ export function Header({ solid = false }) {
       <button ref={toggle} className="menu-toggle" aria-expanded={open} aria-controls="nav" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
       <nav id="nav" aria-label="Main">
         {links.map(([name, href]) => <a key={name} href={href} onClick={() => setOpen(false)}>{name}</a>)}
-        <a className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>Start a project</a>
+        <a className="nav-cta" href="/#contact" onClick={() => setOpen(false)}>Start a project <Arrow /></a>
       </nav>
     </header>
   );

@@ -24,7 +24,7 @@ const shots = [
 
 // The day. sun: [azimuth, elevation, intensity]
 const day = [
-  { top: '#7d9dbb', low: '#f1cdb6', sun: '#ffc49a', dir: [62, 13, 2.7], hemi: 0.95, lamp: 1, ground: '#b3aaa6' },
+  { top: '#7d9dbb', low: '#ffe2c5', sun: '#ffc49a', dir: [62, 13, 2.7], hemi: 0.95, lamp: 1, ground: '#b3aaa6' },
   { top: '#86aecb', low: '#f5d3b4', sun: '#ffb988', dir: [54, 17, 2.8], hemi: 0.8, lamp: 1, ground: '#b9ada3' },
   { top: '#73b4d4', low: '#d7e9ea', sun: '#fff1da', dir: [30, 36, 3.1], hemi: 1.15, lamp: 0.55, ground: '#c4c3ba' },
   { top: '#66aed6', low: '#dcebe9', sun: '#fff6e8', dir: [22, 46, 3.2], hemi: 1.2, lamp: 0.55, ground: '#c8c7bd' },
@@ -154,8 +154,8 @@ export function createFilm(canvas, { reduced = false, onReady, onSky } = {}) {
       if (i > 0 && i < 6) cam.dist += Math.sin(k * Math.PI) * 9;
       look.lerpVectors(a, z, k);
     }
-    const portrait = camera.aspect < 1;
-    const fit = portrait ? clamp(1.02 / camera.aspect, 1.2, 2) : Math.max(1, 1.6 / camera.aspect);
+    const portrait = width <= 800 && camera.aspect < 1.2;
+    const fit = portrait ? clamp(1.02 / camera.aspect, 1.65, 2) : Math.max(1, 1.6 / camera.aspect);
     const wide = !shot.floor && shot.floor !== 0;
     const dist = cam.dist * (portrait && !wide ? fit * 0.9 : fit);
     const az = degToRad(cam.az + (reduced ? 0 : Math.sin(t * 0.22) * 0.9));
@@ -163,7 +163,7 @@ export function createFilm(canvas, { reduced = false, onReady, onSky } = {}) {
     camera.position.set(look.x + Math.sin(az) * Math.cos(el) * dist, look.y + Math.sin(el) * dist, look.z + Math.cos(az) * Math.cos(el) * dist);
     camera.position.y = Math.max(camera.position.y, 0.6);
     camera.lookAt(look);
-    camera.setViewOffset(width, height, portrait ? 0 : -cam.shift * width, portrait ? height * 0.2 : 0, width, height);
+    camera.setViewOffset(width, height, portrait ? 0 : -cam.shift * width, portrait ? height * 0.205 : 0, width, height);
     camera.updateProjectionMatrix();
     scene.fog.near = dist + 14;
     scene.fog.far = dist + 105;

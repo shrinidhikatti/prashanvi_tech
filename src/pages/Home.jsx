@@ -26,11 +26,13 @@ export default function Home() {
       <main>
         <Film onPast={setPast} />
         <section className="services" id="services">
-          <h2>What we take on</h2>
+          <div className="eyebrow">Services</div>
+          <h2>What we build</h2>
           <dl>{services.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
         </section>
         <section className="process" id="process">
-          <h2>How a project goes up</h2>
+          <div className="eyebrow">Process</div>
+          <h2>From first call to launch</h2>
           <ol>{steps.map(([name, text]) => <li key={name}><h3>{name}</h3><p>{text}</p></li>)}</ol>
         </section>
         <Contact />

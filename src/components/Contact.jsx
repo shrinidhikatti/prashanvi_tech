@@ -43,7 +43,8 @@ export function Contact() {
   return (
     <section className="contact" id="contact">
       <div className="contact-lead">
-        <h2>Tell us what has to keep running.</h2>
+        <div className="eyebrow">Contact</div>
+        <h2>What are you building?</h2>
         <p>Write a few lines about the business and the problem. We reply within 24 hours.</p>
         <a href="mailto:contact@prashanvitech.com">contact@prashanvitech.com</a>
         <a href="tel:+917760437800">+91 77604 37800</a>

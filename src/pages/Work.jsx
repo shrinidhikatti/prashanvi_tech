@@ -24,12 +24,16 @@ export default function Work() {
       <Header solid />
       <main className="work">
         <div className="work-head">
-          <h1>Everything we have built</h1>
+          <div className="eyebrow">Portfolio</div>
+          <h1>All work<span>.</span></h1>
           <p>{total} projects: products of our own, systems for clients, and the smaller builds in between.</p>
+          <nav aria-label="Project categories" className="categories">
+            {groups.map((g, i) => <a href={`#category-${i}`} key={g.title}>{g.title} <sup>{g.projects.length}</sup></a>)}
+          </nav>
         </div>
-        {groups.map((g) => (
+        {groups.map((g, i) => (
           <section key={g.title} className={g.compact ? 'group compact' : 'group'}>
-            <header><h2>{g.title}</h2><p>{g.text}</p></header>
+            <header id={`category-${i}`}><h2>{g.title}</h2><p>{g.text}</p></header>
             <div className="projects">
               {g.projects.map((p) => (
                 <article key={p.id} id={p.id}>

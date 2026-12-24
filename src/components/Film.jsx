@@ -157,15 +157,24 @@ export function Film({ onPast }) {
   const playButton = (
     <button className="button play" data-play onClick={play}>
       <svg viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z" /> : <path d="M3.5 1.5v13l11-6.5z" />}</svg>
-      {playing ? 'Pause' : 'Play the day'}
+      {playing ? 'Pause' : 'Play the tour'}
     </button>
   );
 
   return (
     <section className={`film ${state}`} ref={root} id="top" aria-label="A day in the building">
       <div className="stage">
-        <canvas ref={canvas} role="img" aria-label="A six-storey building shown as an open model: a foundry, a shop, a Vastu studio, a salon, a wedding hall and a rooftop restaurant, each with glowing orange screens." />
+        <canvas ref={canvas} aria-hidden={state === "failed"} role="img" aria-label="A six-storey building shown as an open model: a foundry, a shop, a Vastu studio, a salon, a wedding hall and a rooftop restaurant, each with glowing orange screens." />
         <div className="scrim" />
+        {state === 'failed' && (
+          <div className="directory" aria-hidden="true">
+            {[...floors].reverse().map(f => (
+              <div key={f.key} className={floors[current - 1] === f ? 'active' : ''}>
+                <b>{f.key}</b>{f.place}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <div className={`lift${current > 0 ? ' shown' : ''}`}>
         <span className="lift-clock" ref={(n) => { clockRefs.current[0] = n; }}>05:45</span>
@@ -173,23 +182,29 @@ export function Film({ onPast }) {
           const index = floors.indexOf(f) + 1;
           return <button key={f.key} aria-label={`Go to the ${f.place.toLowerCase()}`} aria-current={current === index ? 'true' : undefined} onClick={() => ride(index)}><b>{f.key}</b><span>{f.place}</span></button>;
         })}
-        <button className="lift-play" data-play aria-label={playing ? 'Pause' : 'Play the day'} onClick={play}><svg viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z" /> : <path d="M3.5 1.5v13l11-6.5z" />}</svg></button>
+        <button className="lift-play" data-play aria-label={playing ? 'Pause' : 'Play the tour'} onClick={play}><svg viewBox="0 0 16 16" aria-hidden="true">{playing ? <path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z" /> : <path d="M3.5 1.5v13l11-6.5z" />}</svg></button>
       </div>
 
       <div className="chapters">
         <div className="chapter opening">
           <div className="pin">
             <div className="copy">
-              <h1>Software that businesses stand on.</h1>
-              <p>A foundry, a shop, a Vastu studio, a salon, a wedding hall and a restaurant. One building, one working day. Every orange screen in it is ours.</p>
-              <div className="actions">{playButton}<a className="button quiet" href="#contact">Start a project</a></div>
+              <div className="eyebrow">Software design &amp; development</div>
+              <h1>Software that<br /> businesses<br /> stand on<span>.</span></h1>
+              <p>Six businesses, one building. Follow a working day from the first pour at the foundry to the last order on the rooftop. Every orange screen runs our software.</p>
+              <div className="actions">{playButton}<a className="button quiet" href="/work">View work <Arrow /></a></div>
             </div>
+            <button className="explore" onClick={() => ride(1)}>
+              <svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M9 1v17m-7-7 7 7 7-7" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+              Explore the floors
+            </button>
           </div>
         </div>
         {floors.map((f) => (
           <article key={f.key} className={`chapter ${f.side ?? 'left'}`}>
             <div className="pin">
               <div className="copy">
+                <div className="eyebrow">Floor {f.key} · {f.place}</div>
                 <h2>{f.title}</h2>
                 <p>{f.text}</p>
                 <a className="link" href={f.link[1]} {...(f.link[1].startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{f.link[0]}<Arrow /></a>
