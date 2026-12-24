@@ -54,19 +54,41 @@ export class Builder {
     return this.add(new THREE.TubeGeometry(curve, o.s ?? 20, r, 6), color, 0, 0, 0, o);
   }
   // Every screen that runs our software is the same orange
-  screen(w, h, x, y, z, ry = 0) {
+  screen(w, h, x, y, z, ry = 0, layout = 'list') {
     this.rbox(w + 0.1, h + 0.1, 0.07, '#22262b', x, y - 0.05, z, { ry, r: 0.03 });
     const fx = Math.sin(ry) * 0.045;
     const fz = Math.cos(ry) * 0.045;
     this.box(w, h, 0.02, '#ff5722', x + fx, y, z + fz, { ry, m: 'glow', k: 1.2 });
-    for (let i = 0; i < 3; i++) {
-      const lw = w * [0.62, 0.42, 0.54][i];
-      const off = -w * 0.4 + lw / 2;
-      this.box(lw, h * 0.09, 0.01, '#fff0e6', x + fx * 1.4 + Math.cos(ry) * off, y + h * (0.68 - i * 0.22), z + fz * 1.4 - Math.sin(ry) * off, { ry, m: 'glow', k: 1.15 });
+    // Flat interface elements use fractions of the screen, measured from bottom left.
+    const panel = (left, bottom, width, height, color = '#fff2d5') => {
+      const off = w * (left + width / 2 - 0.5);
+      this.add(new THREE.PlaneGeometry(width * w, height * h), color,
+        x + fx * 1.45 + Math.cos(ry) * off, y + h * (bottom + height / 2),
+        z + fz * 1.45 - Math.sin(ry) * off, { ry, m: 'glow' });
+    };
+    panel(0.06, 0.83, 0.36, 0.07);
+    panel(0.79, 0.82, 0.15, 0.09, '#973329');
+    if (layout === 'production') {
+      [0.25, 0.51, 0.4, 0.54, 0.33, 0.6, 0.47].forEach((height, i) =>
+        panel(0.07 + i * 0.13, 0.13, 0.085, height, i === 5 ? '#843835' : '#fff0c4'));
+    } else if (layout === 'plan') {
+      for (const v of [0.1, 0.4, 0.7]) panel(0.06, v, 0.5, 0.04);
+      for (const u of [0.06, 0.25, 0.53]) panel(u, 0.1, 0.03, 0.64);
+      for (let i = 0; i < 4; i++) panel(0.64, 0.13 + i * 0.16, i % 2 ? 0.29 : 0.2, 0.06);
+    } else if (layout === 'calendar') {
+      for (let i = 0; i < 15; i++) panel(0.06 + i % 5 * 0.18, 0.1 + Math.floor(i / 5) * 0.22,
+        0.15, 0.17, i === 8 ? '#853031' : '#ffd59c');
+    } else {
+      for (let i = 0; i < 3; i++) {
+        const row = 0.14 + 0.22 * i;
+        panel(0.06, row, 0.08, 0.12, '#a8361e');
+        panel(0.19, row + 0.02, [0.39, 0.5, 0.31][i], 0.08);
+        panel(0.8, row + 0.02, 0.13, 0.08);
+      }
     }
     return this;
   }
-  person(x, z, { ry = 0, top = '#40626b', legs = '#2f3640', skin = '#8d5a3c', y = 0, sit = false, hair = '#1d1715', hat } = {}) {
+  person(x, z, { ry = 0, top = '#40626b', legs = '#2f3640', skin = '#8d5a3c', y = 0, sit = false, arms = true, hair = '#1d1715', hat } = {}) {
     const s = Math.sin(ry);
     const c = Math.cos(ry);
     const at = (lx, lz) => [x + c * lx + s * lz, z - s * lx + c * lz];
@@ -81,6 +103,7 @@ export class Builder {
         const [lx, lz] = at(side, 0);
         this.cyl(0.095, 0.075, 0.84, legs, lx, y, lz, { s: 8 });
       }
+      if (!arms) continue;
       const [ax, az] = at(side * 2.55, 0.03);
       this.cyl(0.06, 0.05, 0.56, top, ax, y + hip + 0.04, az, { s: 8 });
       this.sph(0.06, skin, ax, y + hip + 0.02, az, { s: 7 });
@@ -89,6 +112,7 @@ export class Builder {
     this.sph(0.2, top, x, y + hip + 0.58, z, { s: 10 });
     this.sph(0.145, skin, x, y + hip + 0.88, z);
     const [hx, hz] = at(0, -0.03);
+    if (hat) this.cyl(0.19, 0.19, 0.035, hat, x, y + hip + 0.93, z, { s: 12 });
     this.sph(0.152, hat ?? hair, hx, y + hip + 0.93, hz);
     return this;
   }
